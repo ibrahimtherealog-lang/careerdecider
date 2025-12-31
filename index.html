@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Path Discovery Quiz - Pakistan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #01411C 0%, #0D8742 50%, #FFFFFF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #0D8742;
+            padding-bottom: 20px;
+        }
+        
+        h1 {
+            color: #01411C;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+        
+        .question-counter {
+            color: #0D8742;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #01411C 0%, #0D8742 100%);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+        
+        .question-container {
+            margin: 30px 0;
+        }
+        
+        .question {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+        
+        .option:hover {
+            background: #e8f5e9;
+            border-color: #0D8742;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: #0D8742;
+            color: white;
+            border-color: #01411C;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #01411C 0%, #0D8742 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin-top: 20px;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: scale(1.02);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .result-container {
+            text-align: center;
+        }
+        
+        .result-icon {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+        
+        .result-title {
+            font-size: 2.2em;
+            color: #0D8742;
+            margin-bottom: 15px;
+        }
+        
+        .result-description {
+            color: #666;
+            line-height: 1.8;
+            margin: 20px 0;
+            font-size: 1.1em;
+            text-align: left;
+        }
+        
+        .careers {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .careers h3 {
+            color: #01411C;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .careers ul {
+            list-style-position: inside;
+            color: #666;
+            line-height: 2;
+        }
+        
+        .universities {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .universities h3 {
+            color: #01411C;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .universities ul {
+            list-style-position: inside;
+            color: #666;
+            line-height: 2;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Career Path Discovery Quiz</h1>
+            <p class="subtitle">Find Your Ideal Field of Study in Pakistan</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        
+        <div id="quizSection">
+            <div class="question-counter" id="questionCounter"></div>
+            <div class="question-container">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+            </div>
+            <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>Next Question</button>
+        </div>
+        
+        <div id="resultSection" class="hidden">
+            <div class="result-container">
+                <div class="result-icon" id="resultIcon"></div>
+                <h2 class="result-title" id="resultTitle"></h2>
+                <p class="result-description" id="resultDescription"></p>
+                <div class="careers">
+                    <h3>Career Opportunities in Pakistan:</h3>
+                    <ul id="careerList"></ul>
+                </div>
+                <div class="universities">
+                    <h3>Top Universities in Pakistan:</h3>
+                    <ul id="universityList"></ul>
+                </div>
+                <button class="btn" onclick="restartQuiz()">Take Quiz Again</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questions = [
+            {
+                question: "What subject do you find most interesting in your FSc/A-Levels/Matric?",
+                options: [
+                    { text: "Physics, Chemistry, and Mathematics - I love understanding how things work", fields: { engineering: 4, medical: 2, cs: 3, business: 1, arts: 0, social: 1 } },
+                    { text: "Biology and Chemistry - I'm fascinated by living organisms", fields: { engineering: 1, medical: 5, cs: 0, business: 0, arts: 0, social: 2 } },
+                    { text: "Computer Science and Mathematics - I enjoy coding and logic", fields: { engineering: 2, medical: 0, cs: 5, business: 2, arts: 0, social: 0 } },
+                    { text: "Economics, Accounting, and Business Studies", fields: { engineering: 0, medical: 0, cs: 1, business: 5, arts: 1, social: 1 } },
+                    { text: "English, Urdu, Islamiyat, and Pakistan Studies", fields: { engineering: 0, medical: 0, cs: 0, business: 1, arts: 5, social: 3 } }
+                ]
+            },
+            {
+                question: "What is your dream workplace in Pakistan?",
+                options: [
+                    { text: "Large engineering firms like NESPAK, FWO, or multinational companies", fields: { engineering: 5, medical: 0, cs: 1, business: 2, arts: 0, social: 0 } },
+                    { text: "Hospitals like Aga Khan, Shaukat Khanum, or medical research centers", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 2 } },
+                    { text: "Tech companies like Systems Limited, Netsol, or starting my own tech startup", fields: { engineering: 2, medical: 0, cs: 5, business: 3, arts: 0, social: 0 } },
+                    { text: "Banks, multinational corporations, or my own business", fields: { engineering: 1, medical: 0, cs: 1, business: 5, arts: 1, social: 1 } },
+                    { text: "Media houses, NGOs, educational institutions, or creative agencies", fields: { engineering: 0, medical: 0, cs: 0, business: 1, arts: 4, social: 5 } }
+                ]
+            },
+            {
+                question: "How do you prefer to solve problems?",
+                options: [
+                    { text: "Through calculations, formulas, and technical analysis", fields: { engineering: 5, medical: 1, cs: 4, business: 2, arts: 0, social: 1 } },
+                    { text: "Through research, diagnosis, and scientific methodology", fields: { engineering: 1, medical: 5, cs: 1, business: 0, arts: 0, social: 2 } },
+                    { text: "Through coding, algorithms, and digital solutions", fields: { engineering: 3, medical: 0, cs: 5, business: 2, arts: 0, social: 0 } },
+                    { text: "Through strategic planning, negotiation, and financial analysis", fields: { engineering: 1, medical: 0, cs: 1, business: 5, arts: 1, social: 2 } },
+                    { text: "Through creativity, communication, and understanding people", fields: { engineering: 0, medical: 1, cs: 0, business: 2, arts: 5, social: 5 } }
+                ]
+            },
+            {
+                question: "What motivates you the most about your future career?",
+                options: [
+                    { text: "Building infrastructure and contributing to Pakistan's development", fields: { engineering: 5, medical: 1, cs: 2, business: 2, arts: 0, social: 2 } },
+                    { text: "Saving lives and improving healthcare in Pakistan", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 4 } },
+                    { text: "Innovation in technology and global opportunities", fields: { engineering: 2, medical: 0, cs: 5, business: 3, arts: 1, social: 0 } },
+                    { text: "Financial success, entrepreneurship, and business growth", fields: { engineering: 1, medical: 0, cs: 2, business: 5, arts: 1, social: 1 } },
+                    { text: "Making social impact and expressing creativity", fields: { engineering: 0, medical: 1, cs: 0, business: 1, arts: 5, social: 5 } }
+                ]
+            },
+            {
+                question: "Which entrance test are you most willing to prepare for?",
+                options: [
+                    { text: "ECAT/NET - Engineering tests with Physics, Chemistry, and Maths", fields: { engineering: 5, medical: 0, cs: 3, business: 0, arts: 0, social: 0 } },
+                    { text: "MDCAT - Medical test with Biology, Chemistry, and Physics", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 1 } },
+                    { text: "NAT/FAST Entry Test - For Computer Science programs", fields: { engineering: 2, medical: 0, cs: 5, business: 1, arts: 0, social: 0 } },
+                    { text: "Business school tests like IBA, LUMS BSS entrance", fields: { engineering: 0, medical: 0, cs: 1, business: 5, arts: 1, social: 1 } },
+                    { text: "General knowledge and essay-based tests", fields: { engineering: 0, medical: 0, cs: 0, business: 2, arts: 5, social: 4 } }
+                ]
+            },
+            {
+                question: "What are your strengths in academics?",
+                options: [
+                    { text: "Strong in Mathematics and Physics - I can solve complex numerical problems", fields: { engineering: 5, medical: 1, cs: 4, business: 2, arts: 0, social: 0 } },
+                    { text: "Strong in Biology and memorization - I can remember and understand complex systems", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 1, social: 2 } },
+                    { text: "Strong in logical thinking and programming - I enjoy creating solutions", fields: { engineering: 3, medical: 0, cs: 5, business: 2, arts: 0, social: 0 } },
+                    { text: "Strong in analytical thinking and mathematics - I understand patterns in data", fields: { engineering: 2, medical: 0, cs: 3, business: 5, arts: 0, social: 1 } },
+                    { text: "Strong in languages, writing, and critical thinking", fields: { engineering: 0, medical: 1, cs: 0, business: 2, arts: 5, social: 4 } }
+                ]
+            },
+            {
+                question: "How do you spend your free time?",
+                options: [
+                    { text: "Working on DIY projects, fixing things, or watching engineering videos", fields: { engineering: 5, medical: 0, cs: 2, business: 1, arts: 0, social: 0 } },
+                    { text: "Reading about health, biology, or watching medical documentaries", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 2 } },
+                    { text: "Coding, gaming, learning new software, or exploring tech", fields: { engineering: 2, medical: 0, cs: 5, business: 1, arts: 1, social: 0 } },
+                    { text: "Following business news, stock market, or planning business ideas", fields: { engineering: 1, medical: 0, cs: 1, business: 5, arts: 0, social: 1 } },
+                    { text: "Reading books, writing, creating art, or helping in community work", fields: { engineering: 0, medical: 1, cs: 0, business: 1, arts: 5, social: 5 } }
+                ]
+            },
+            {
+                question: "What kind of projects excite you the most?",
+                options: [
+                    { text: "Designing machines, bridges, or electrical circuits", fields: { engineering: 5, medical: 0, cs: 2, business: 1, arts: 0, social: 0 } },
+                    { text: "Learning about diseases, conducting lab experiments, or health research", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 2 } },
+                    { text: "Building apps, websites, or AI/ML projects", fields: { engineering: 2, medical: 0, cs: 5, business: 2, arts: 1, social: 0 } },
+                    { text: "Creating business plans, marketing strategies, or financial models", fields: { engineering: 1, medical: 0, cs: 2, business: 5, arts: 2, social: 1 } },
+                    { text: "Writing articles, making videos, designing graphics, or social campaigns", fields: { engineering: 0, medical: 0, cs: 1, business: 2, arts: 5, social: 5 } }
+                ]
+            },
+            {
+                question: "Which Pakistani professionals do you admire most?",
+                options: [
+                    { text: "Engineers building CPEC projects, dams, and infrastructure", fields: { engineering: 5, medical: 0, cs: 1, business: 2, arts: 0, social: 1 } },
+                    { text: "Doctors at Shaukat Khanum, Aga Khan, or working in rural health", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 3 } },
+                    { text: "Tech entrepreneurs and software engineers at global companies", fields: { engineering: 2, medical: 0, cs: 5, business: 4, arts: 0, social: 0 } },
+                    { text: "Business tycoons, bankers, and successful entrepreneurs", fields: { engineering: 1, medical: 0, cs: 1, business: 5, arts: 1, social: 0 } },
+                    { text: "Journalists, activists, teachers, and creative professionals", fields: { engineering: 0, medical: 1, cs: 0, business: 1, arts: 5, social: 5 } }
+                ]
+            },
+            {
+                question: "What concerns you most about your career choice?",
+                options: [
+                    { text: "Whether I can handle the tough mathematics and technical subjects", fields: { engineering: 5, medical: 1, cs: 4, business: 2, arts: 0, social: 0 } },
+                    { text: "Whether I have the dedication for long study hours and tough competition", fields: { engineering: 1, medical: 5, cs: 0, business: 0, arts: 0, social: 1 } },
+                    { text: "Whether I can keep up with rapidly changing technology", fields: { engineering: 2, medical: 0, cs: 5, business: 2, arts: 1, social: 0 } },
+                    { text: "Whether the field will be profitable and offer good opportunities", fields: { engineering: 1, medical: 0, cs: 2, business: 5, arts: 1, social: 0 } },
+                    { text: "Whether I'll find meaningful work that makes a difference", fields: { engineering: 0, medical: 2, cs: 0, business: 1, arts: 4, social: 5 } }
+                ]
+            },
+            {
+                question: "In group projects, what role do you naturally take?",
+                options: [
+                    { text: "The technical expert who handles calculations and designs", fields: { engineering: 5, medical: 1, cs: 4, business: 1, arts: 0, social: 0 } },
+                    { text: "The researcher who gathers and analyzes detailed information", fields: { engineering: 1, medical: 5, cs: 2, business: 2, arts: 2, social: 3 } },
+                    { text: "The tech person who creates presentations or digital content", fields: { engineering: 2, medical: 0, cs: 5, business: 1, arts: 3, social: 0 } },
+                    { text: "The organizer and leader who manages timelines and delegates", fields: { engineering: 1, medical: 1, cs: 1, business: 5, arts: 1, social: 2 } },
+                    { text: "The creative thinker and communicator who presents ideas", fields: { engineering: 0, medical: 0, cs: 1, business: 2, arts: 5, social: 4 } }
+                ]
+            },
+            {
+                question: "What's your view on studying abroad vs staying in Pakistan?",
+                options: [
+                    { text: "I want to study engineering abroad and work on international projects", fields: { engineering: 5, medical: 1, cs: 2, business: 2, arts: 1, social: 0 } },
+                    { text: "I prefer studying medicine in Pakistan and serving my country", fields: { engineering: 0, medical: 5, cs: 0, business: 0, arts: 0, social: 4 } },
+                    { text: "I want international exposure in tech for better opportunities", fields: { engineering: 1, medical: 0, cs: 5, business: 3, arts: 1, social: 0 } },
+                    { text: "I'm open to studying abroad to learn global business practices", fields: { engineering: 1, medical: 0, cs: 2, business: 5, arts: 2, social: 1 } },
+                    { text: "I want to stay in Pakistan and work on social issues here", fields: { engineering: 0, medical: 2, cs: 0, business: 1, arts: 4, social: 5 } }
+                ]
+            }
+        ];
+        
+        const results = {
+            engineering: {
+                icon: "⚙️",
+                title: "Engineering",
+                description: "You have a strong aptitude for engineering! Your analytical mind, problem-solving skills, and interest in mathematics and physics make you well-suited for this field. Engineering offers diverse specializations including Civil, Electrical, Mechanical, Chemical, and more. Pakistan's growing infrastructure and industrial sector provide excellent opportunities for engineers.",
+                careers: [
+                    "Civil Engineer (infrastructure, construction, CPEC projects)",
+                    "Electrical Engineer (power sector, WAPDA, K-Electric)",
+                    "Mechanical Engineer (manufacturing, automotive, heavy industries)",
+                    "Chemical Engineer (oil & gas, pharmaceuticals)",
+                    "Aerospace Engineer (PAC, aviation industry)",
+                    "Industrial Engineer (factories, production management)",
+                    "Petroleum Engineer (OGDCL, PPL, Shell)"
+                ],
+                universities: [
+                    "NUST (National University of Sciences and Technology), Islamabad",
+                    "GIKI (Ghulam Ishaq Khan Institute), Topi",
+                    "UET (University of Engineering & Technology), Lahore/Taxila",
+                    "PIEAS (Pakistan Institute of Engineering and Applied Sciences)",
+                    "NED University, Karachi",
+                    "FAST-NUCES, Multiple campuses",
+                    "LUMS School of Science & Engineering, Lahore"
+                ]
+            },
+            medical: {
+                icon: "⚕️",
+                title: "Medical & Health Sciences",
+                description: "You have a natural inclination towards medicine and healthcare! Your dedication, strong memory, interest in biology, and desire to help people make you an ideal candidate for medical studies. Pakistan's healthcare sector is growing, and skilled doctors are always in demand both locally and internationally.",
+                careers: [
+                    "Medical Doctor (MBBS) - General Physician or Specialist",
+                    "Surgeon (various specializations)",
+                    "Dentist (BDS)",
+                    "Pharmacist (Pharm-D)",
+                    "Physiotherapist (DPT)",
+                    "Medical Researcher",
+                    "Public Health Specialist",
+                    "Veterinary Doctor (DVM)"
+                ],
+                universities: [
+                    "Aga Khan University, Karachi",
+                    "King Edward Medical University, Lahore",
+                    "Dow University of Health Sciences, Karachi",
+                    "CMH Lahore Medical College",
+                    "Shifa College of Medicine, Islamabad",
+                    "Rawalpindi Medical University",
+                    "Jinnah Sindh Medical University, Karachi",
+                    "Khyber Medical University, Peshawar"
+                ]
+            },
+            cs: {
+                icon: "💻",
+                title: "Computer Science & IT",
+                description: "You're a natural fit for the tech world! Your logical thinking, programming skills, and passion for technology position you perfectly in one of the fastest-growing fields globally. Pakistan's IT sector is booming with exports exceeding $2.6 billion, and there's huge demand for skilled tech professionals both locally and internationally.",
+                careers: [
+                    "Software Engineer/Developer",
+                    "Data Scientist/Analyst",
+                    "Artificial Intelligence/Machine Learning Engineer",
+                    "Cybersecurity Specialist",
+                    "Mobile App Developer",
+                    "Game Developer",
+                    "Cloud Computing Engineer",
+                    "Tech Entrepreneur/Startup Founder",
+                    "IT Consultant"
+                ],
+                universities: [
+                    "FAST-NUCES (National University of Computer & Emerging Sciences)",
+                    "NUST School of Electrical Engineering & Computer Science",
+                    "LUMS School of Science & Engineering",
+                    "COMSATS University, Islamabad (and other campuses)",
+                    "ITU (Information Technology University), Lahore",
+                    "GIKI, Topi",
+                    "University of Karachi - Department of Computer Science",
+                    "Air University, Islamabad"
+                ]
+            },
+            business: {
+                icon: "💼",
+                title: "Business, Commerce & Economics",
+                description: "You have excellent business acumen and leadership potential! Your analytical skills, interest in economics and finance, and entrepreneurial mindset make you ideal for the business world. Pakistan's growing economy and startup ecosystem offer tremendous opportunities for business graduates.",
+                careers: [
+                    "Chartered Accountant (CA)",
+                    "Business Analyst/Consultant",
+                    "Investment Banker",
+                    "Financial Analyst",
+                    "Marketing Manager",
+                    "Human Resource Manager",
+                    "Entrepreneur/Business Owner",
+                    "Supply Chain Manager",
+                    "Management Consultant",
+                    "Economics Researcher/Policy Analyst"
+                ],
+                universities: [
+                    "IBA (Institute of Business Administration), Karachi",
+                    "LUMS Suleman Dawood School of Business, Lahore",
+                    "NUST Business School, Islamabad",
+                    "Lahore School of Economics",
+                    "SZABIST, Karachi/Islamabad",
+                    "Institute of Business Management (IoBM), Karachi",
+                    "Iqra University, Karachi",
+                    "FC College University, Lahore"
+                ]
+            },
+            arts: {
+                icon: "🎨",
+                title: "Arts, Humanities & Media",
+                description: "You have a creative soul and excellent communication skills! Your passion for languages, writing, and creative expression, combined with critical thinking abilities, make you perfect for the arts and humanities. This field is increasingly important in Pakistan's evolving media landscape and creative economy.",
+                careers: [
+                    "Journalist/Reporter (Print, TV, Digital Media)",
+                    "Content Creator/Digital Marketer",
+                    "Graphic Designer/UI-UX Designer",
+                    "Film/TV Producer or Director",
+                    "Creative Writer/Author",
+                    "Public Relations Officer",
+                    "Advertising Professional",
+                    "Translator/Interpreter",
+                    "Media Researcher"
+                ],
+                universities: [
+                    "National College of Arts (NCA), Lahore",
+                    "Beacon house National University (BNU), Lahore",
+                    "Habib University, Karachi",
+                    "Indus Valley School of Art and Architecture, Karachi",
+                    "Punjab University - College of Art & Design",
+                    "Kinnaird College, Lahore",
+                    "Fatima Jinnah Women University, Rawalpindi",
+                    "National University of Modern Languages (NUML)"
+                ]
+            },
+            social: {
+                icon: "🤝",
+                title: "Social Sciences & Development",
+                description: "You're passionate about making a positive impact on society! Your empathy, understanding of social issues, and desire to help communities make you ideal for social sciences. Pakistan needs dedicated professionals who can address social challenges and contribute to national development.",
+                careers: [
+                    "Social Worker/Community Development Officer",
+                    "Clinical Psychologist/Counselor",
+                    "NGO Worker/Program Manager",
+                    "Education Officer/Teacher/Professor",
+                    "International Relations Specialist",
+                    "Public Policy Analyst",
+                    "Urban Planner",
+                    "Anthropologist/Sociologist",
+                    "Human Rights Activist",
+                    "Development Sector Consultant"
+                ],
+                universities: [
+                    "Quaid-i-Azam University, Islamabad",
+                    "University of Karachi",
+                    "Punjab University, Lahore",
+                    "NUST School of Social Sciences",
+                    "Habib University, Karachi",
+                    "Fatima Jinnah Women University, Rawalpindi",
+                    "Forman Christian College (FCCU), Lahore",
+                    "Institute of Social and Cultural Studies, University of Punjab"
+                ]
+            }
+        };
+        
+        let currentQuestion = 0;
+        let scores = { engineering: 0, medical: 0, cs: 0, business: 0, arts: 0, social: 0 };
+        let selectedOption = null;
+        
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionCounter').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('question').textContent = q.question;
+            
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option.text;
+                optionDiv.onclick = () => selectOption(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            updateProgress();
+            selectedOption = null;
+            document.getElementById('nextBtn').disabled = true;
+        }
+        
+        function selectOption(index) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+            selectedOption = index;
+            document.getElementById('nextBtn').disabled = false;
+        }
+        
+        function nextQuestion() {
+            if (selectedOption === null) return;
+            
+            const selected = questions[currentQuestion].options[selectedOption];
+            for (let field in selected.fields) {
+                scores[field] += selected.fields[field];
+            }
+            
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        function showResults() {
+            let maxScore = 0;
+            let topField = '';
+            
+            for (let field in scores) {
+                if (scores[field] > maxScore) {
+                    maxScore = scores[field];
+                    topField = field;
+                }
+            }
+            
+            const result = results[topField];
+            
+            document.getElementById('resultIcon').textContent = result.icon;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultDescription').textContent = result.description;
+            
+            const careerList = document.getElementById('careerList');
+            careerList.innerHTML = '';
+            result.careers.forEach(career => {
+                const li = document.createElement('li');
+                li.textContent = career;
+                careerList.appendChild(li);
+            });
+            
+            const universityList = document.getElementById('universityList');
+            universityList.innerHTML = '';
+            result.universities.forEach(university => {
+                const li = document.createElement('li');
+                li.textContent = university;
+                universityList.appendChild(li);
+            });
+            
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+        }
+        
+        function restartQuiz() {
+            currentQuestion = 0;
+            scores = { engineering: 0, medical: 0, cs: 0, business: 0, arts: 0, social: 0 };
+            selectedOption = null;
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+            loadQuestion();
+        }
+        
+        loadQuestion();
+    </script>
+</body>
+</html>
